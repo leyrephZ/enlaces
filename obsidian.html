@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Abrir en Obsidian</title>
+<style>
+  body { font: 17px/1.5 system-ui, sans-serif; max-width: 32rem; margin: 15vh auto; padding: 0 1rem; color: #0b1f33; }
+  a { color: #004380; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Abriendo Obsidian</h1>
+<p id="msg">Si no se abre solo, pulsa <a id="go" href="#">abrir la nota</a>. Después puedes cerrar esta pestaña.</p>
+<script>
+  // La nota va detrás de "#", así que el navegador no la envía al servidor.
+  // Solo se aceptan las acciones de abrir notas, nada que escriba en el vault.
+  const p = new URLSearchParams(location.hash.slice(1));
+  const vault = p.get('vault'), file = p.get('file');
+  if (!vault) {
+    document.getElementById('msg').textContent = 'Falta la nota en el enlace.';
+  } else {
+    const url = file
+      ? 'obsidian://open?vault=' + encodeURIComponent(vault) + '&file=' + encodeURIComponent(file)
+      : 'obsidian://daily?vault=' + encodeURIComponent(vault);
+    document.getElementById('go').href = url;
+    location.href = url;
+  }
+</script>
+</body>
+</html>
